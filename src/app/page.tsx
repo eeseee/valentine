@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from "react";
+import Image from "next/image";
 import "98.css"
 
 import TaskBar from "./components/taskbar";
@@ -11,8 +12,8 @@ export default function Home() {
   const [isError, setIsError] = useState<boolean>(false);
 
   return (
-      <div className="flex h-screen">
-        <div className="flex w-full justify-center items-center">
+      <>
+        <div className="flex w-full h-full justify-center items-center overscroll-none">
           <div className="window absolute">
             <div className="title-bar">
               <div className="title-bar-text">
@@ -32,14 +33,14 @@ export default function Home() {
             <div className="window-body">
               {
                 isYes ? (
-                  <img src="yippee.gif" alt="yippee" />
+                  <Image src="/yippee.gif" alt="yippee" width="500" height="500"/>
                 ) : isFree ? (
                   <div className="flex flex-col space-y-2">
-                    <img src="flowers.gif" alt="flowers" />
+                    <Image src="/flowers.gif" alt="flowers" width="500" height="500"/>
                     <div className="self-center text-lg">Will you be my Valentine?</div>
                   </div>
                 ) : (
-                  <img src="ask.png" alt="cat asking if free" />
+                  <Image src={"/ask.png"} alt="cat asking if free" width="500" height="500"/>
                 )
               }
               <div className="flex m-2 justify-center space-x-10">
@@ -99,7 +100,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="window-body flex justify-center items-center">
-                  <img src="error.png" alt="error icon" width="80" height="80" />
+                  <Image src="/error.png" alt="error icon" width="80" height="80" />
                   <p>Wrong answer. Please try again.</p>
                 </div>
               </div>
@@ -107,6 +108,6 @@ export default function Home() {
           }
         </div>
         <TaskBar />
-      </div>
+      </>
   );
 }
